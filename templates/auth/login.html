@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizimga kirish</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Zamonaviy binafsha-ko'k gradyent */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            transition: transform 0.3s ease;
+        }
+
+        .auth-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .auth-title {
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-left: 4px;
+        }
+
+        .input-group-text {
+            background: #f7fafc;
+            border-right: none;
+            color: #a0aec0;
+            border-radius: 12px 0 0 12px;
+        }
+
+        .form-control {
+            background: #f7fafc;
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+            padding: 12px;
+            font-size: 1rem;
+            border-color: #dee2e6;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #764ba2;
+            background: #fff;
+        }
+
+        .input-group:focus-within .input-group-text {
+            border-color: #764ba2;
+            color: #764ba2;
+            background: #fff;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+            box-shadow: 0 8px 15px rgba(118, 75, 162, 0.4);
+            transform: scale(1.01);
+        }
+
+        .error-alert {
+            background-color: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-card">
+    <h3 class="auth-title">Xush kelibsiz</h3>
+
+    <!-- Django xatolik xabari -->
+    {% if error %}
+        <div class="error-alert">
+            <i class="bi bi-exclamation-circle me-2"></i> {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Username qatori -->
+        <div class="mb-3">
+            <label class="form-label">Foydalanuvchi nomi</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input type="text" name="username" class="form-control" placeholder="Loginni kiriting" required>
+            </div>
+        </div>
+
+        <!-- Parol qatori -->
+        <div class="mb-4">
+            <label class="form-label">Parol</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+        </div>
+
+        <!-- Tugma -->
+        <button type="submit" class="btn-submit">
+            Tizimga kirish
+        </button>
+    </form>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net"></script>
+</body>
+</html>
